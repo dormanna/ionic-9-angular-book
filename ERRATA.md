@@ -43,6 +43,48 @@ npx cap sync
 The plugins (`@capacitor/app`, `@capacitor/haptics` and the others) keep
 their own version numbers and need no change for this.
 
+## Version notes
+
+### Capacitor 9 (4 December 2026)
+
+Capacitor 9.0.0 has been the `latest` release on npm since 30 November 2026,
+and the official plugins moved with it. This book is written against
+Capacitor 8 (section 10.1, *The version, once*). Two situations run into
+the difference.
+
+**You start a new project now.** `ionic start` installs the latest Capacitor,
+which is 9. Chapters 10 and 12 then no longer match what you see, and the iOS
+project needs Xcode 27. Go back to Capacitor 8 right after `ionic start`,
+before `ionic cap add`:
+
+```bash
+npm i -E @capacitor/core@8.6.3 @capacitor/app@8 @capacitor/haptics@8 @capacitor/keyboard@8 @capacitor/status-bar@8
+npm i -D -E @capacitor/cli@8.6.3
+```
+
+`ionic cap add ios` and `ionic cap add android` then install the platform in
+the matching version, 8.6.3.
+
+**Your project is already on Capacitor 8**, because you started earlier or
+checked out a tag. The plugin installs in chapter 10 fetch version 9, which
+requires Capacitor 9, and npm stops with:
+
+```text
+npm error ERESOLVE unable to resolve dependency tree
+```
+
+Add `@8` to each of them:
+
+| Section | Page | Printed | Use instead |
+|---|---|---|---|
+| 10.6 | 348 | `npm install @capacitor/preferences` | `npm install @capacitor/preferences@8` |
+| 10.7 | 354 | `npm install @capacitor/share` | `npm install @capacitor/share@8` |
+| 10.9 | 363 | `npm install @capacitor/network` | `npm install @capacitor/network@8` |
+
+Capacitor 9 is a topic for a later edition; until then, the book and its code
+stay on 8. Both this entry and *Capacitor 8.6.3* above lead to the same
+version.
+
 ## Confirmed errors
 
 | Date | Section | Page | Printed | Correct | Code |
