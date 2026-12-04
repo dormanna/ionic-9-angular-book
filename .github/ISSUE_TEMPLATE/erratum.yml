@@ -6,8 +6,9 @@ body:
   - type: markdown
     attributes:
       value: |
-        Thank you for taking the time. Confirmed errors are collected in
-        [ERRATA.md](https://github.com/dormanna/ionic-9-angular-book/blob/main/ERRATA.md) — please check there first.
+        Thank you for taking the time. Confirmed errors, security updates
+        and notes on newer releases of Ionic, Angular and Capacitor are
+        collected in [ERRATA.md](https://github.com/dormanna/ionic-9-angular-book/blob/main/ERRATA.md) — please check there first.
         This tracker is for errors in the book and its code only; for questions
         about Ionic in general, the Ionic Forum and Stack Overflow are better places.
   - type: input
